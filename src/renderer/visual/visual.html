@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; font-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:">
+  <title>Rey visual</title>
+  <link rel="stylesheet" href="visual.css">
+</head>
+<body>
+  <div class="frame">
+    <header class="bar">
+      <span class="title" id="title">Rey</span>
+      <button id="replayBtn" title="Draw the diagram again" aria-label="Draw again" hidden><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><g stroke="none" fill="none" fill-rule="nonzero" stroke-linecap="round" stroke-width="1"><g fill-rule="evenodd" transform="translate(2, 1)" stroke="currentColor"><path d="M20,11 C20,16.5228481 15.5228481,21 10,21 C4.47715235,21 0,16.5228481 0,11 C0,5.47715235 4.47715235,1 10,1 C12.2516499,1 14.3294868,1.74417901 16.0009747,3 C16.7578259,3.56863666 17.4313641,4.24217439 18,4.99902534 L18.0911713,5.09117174 C18.150372,5.03197123 18.2058228,4.96902027 18.2571716,4.90266943 C18.6763173,4.36106461 18.6727851,3.56928039 18.66572,1.98571229 C18.6654333,1.92146103 18.7172869,1.8691427 18.7815381,1.86885603 C18.8405341,1.86859281 18.8903873,1.91253096 18.8975379,1.97109262 M14.9857197,5.66571331 L14.9857197,5.66571331 L14.9857197,5.66571331 C16.5692842,5.6727782 17.3610708,5.67631108 17.9026756,5.25716543 C17.9690241,5.20581841 18.0319726,5.15037017 18.0911713,5.09117174" stroke-width="1.5" fill-rule="nonzero"/></g></g></svg></button>
+      <button id="labelsBtn" title="Show or hide part names" aria-pressed="true">Aa</button>
+      <button id="undoBtn" title="Undo last change" aria-label="Undo" disabled><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><g stroke="none" fill="none" fill-rule="nonzero" stroke-linecap="round" stroke-width="1"><g fill-rule="evenodd" transform="translate(4, 5)" stroke="currentColor"><path d="M5.0594562,14 L10.0000486,14 L10.0000486,14 C12.7614717,14 15.0000486,11.7614255 15.0000486,9 C15.0000486,6.23857832 12.7614717,4 10.0000486,4 L1.00004935,4 L0,4 L0,4 C0,4.08372077 0.0053039249,4.16744152 0.0159117356,4.25066614 C0.102503397,4.93001938 0.664877176,5.48739779 1.78962469,6.60215378 L1.82114965,6.63339869 C2.17525499,6.98435837 2.42151069,7.2958373 2.59776919,7.62123839 C2.77402769,7.94663947 2.87642642,8.28213446 2.91191725,8.65050021 C2.94740809,9.01886596 2.91705754,9.41476978 2.81928552,9.90365005 M1.78962445,1.39784658 L1.78962445,1.39784658 L1.78962445,1.39784658 C0.66487956,2.51260018 0.102503551,3.06997973 0.0159117784,3.7493329 C0.0053039128,3.83255783 0,3.91627891 0,4" stroke-width="1.5" fill-rule="nonzero"/></g></g></svg></button>
+      <button id="drawBtn" title="Open in 3D Studio to draw on it"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><g stroke="none" fill="none" fill-rule="nonzero" stroke-linecap="round" stroke-width="1"><g fill-rule="evenodd" transform="translate(6, 4)" stroke="currentColor"><g fill-rule="nonzero" stroke-width="1.5"><path d="M4.40990019,2.71502805 C5.35270917,1.08203506 5.82411373,0.265538499 6.62431288,0.0511257946 C7.42451203,-0.163286909 8.2410084,0.308117568 9.8740015,1.25092661 C11.5069946,2.19373566 12.3234911,2.66514027 12.5379038,3.46533942 C12.7523165,4.26553857 12.2809124,5.08203506 11.3381033,6.71502829 L7.53966522,13.294116 C7.19227555,13.8958126 7.01858047,14.1966607 6.76023865,14.4186354 C6.50189668,14.6406099 6.17832536,14.7670268 5.53118277,15.0198603 C3.38189435,15.8595701 2.30724967,16.2794247 1.4747833,15.7988005 C0.642317295,15.3181755 0.468598828,14.1775787 0.121164694,11.8963852 C0.0165535957,11.2095265 -0.0357518345,10.8660966 0.0273127854,10.5313787 C0.090377517,10.1966609 0.264072329,9.89581245 0.611461937,9.29411602 L4.40990019,2.71502805 Z"/><line x1="11.3381033" y1="6.71502829" x2="4.40990019" y2="2.71502805"/></g></g></g></svg>Draw on it</button>
+      <button id="closeBtn" title="Close" aria-label="Close"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><g stroke="none" fill="none" fill-rule="nonzero" stroke-linecap="round" stroke-width="1"><g fill-rule="evenodd" transform="translate(5, 5)" stroke="currentColor"><path d="M14.0000267,14 L0,0 M0,14 L7.0000267,7 L14.0000267,0" stroke-width="1.5" fill-rule="nonzero"/></g></g></svg></button>
+    </header>
+    <p id="fidelity" class="fidelity" aria-live="polite"></p>
+    <details id="checks" class="checks" hidden>
+      <summary id="checksSummary"></summary>
+      <ul id="checksList"></ul>
+    </details>
+    <main class="stage" id="stage">
+      <canvas id="three" hidden></canvas>
+      <svg id="diagram" viewBox="0 0 1000 700" preserveAspectRatio="xMidYMid meet" hidden></svg>
+      <div id="labels" class="labels"></div>
+      <div class="pick" id="pick" hidden>
+        <span id="pickName"></span>
+        <button id="askPart"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><g stroke="none" fill="none" fill-rule="nonzero" stroke-linecap="round" stroke-width="1"><g fill-rule="evenodd" transform="translate(4, 2)" stroke="currentColor"><g fill-rule="nonzero" stroke-width="1.5"><path d="M4,4 C4,1.79086089 5.79086113,0 8,0 C10.2091389,0 12,1.79086113 12,4 L12,8 C12,10.2091389 10.2091389,12 8,12 C5.79086113,12 4,10.2091389 4,8 L4,4 Z"/><path d="M16,8 C16,12.4182782 12.4182787,16 8,16 C3.58172226,16 0,12.4182782 0,8 M8,16 L8,19 L8,19.6538811 L8,19.6538811 C7.59271118,19.6538811 7.18542236,19.7036443 6.78732252,19.8031693 C6.58733079,19.8531672 6.38467411,19.7315732 6.33467615,19.5315815 C6.31306577,19.4451401 6.32309023,19.3538195 6.36293776,19.2741245 M9.21267796,19.8031693 L9.21267796,19.8031693 L9.21267796,19.8031693 C8.81457794,19.7036442 8.40728897,19.6538811 8,19.6538811"/></g></g></g></svg>Ask about this</button>
+      </div>
+      <p class="hint" id="hint">Drag to rotate · scroll to zoom · click a part</p>
+    </main>
+  </div>
+  <script type="module" src="visual.js"></script>
+</body>
+</html>

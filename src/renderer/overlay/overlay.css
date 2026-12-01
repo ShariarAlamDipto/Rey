@@ -1,0 +1,74 @@
+@import url("../common/theme.css");
+html, body { margin: 0; width: 100%; height: 100%; background: transparent; overflow: hidden; user-select: none; }
+body.region { cursor: crosshair; background: rgba(10, 12, 20, 0.28); }
+svg { position: fixed; inset: 0; width: 100%; height: 100%; }
+.stroke { fill: none; stroke: #ff5a7a; stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; filter: drop-shadow(0 0 3px rgba(0,0,0,0.6)); }
+.head { fill: #ff5a7a; }
+.selection { fill: rgba(240, 138, 60, 0.08); stroke: var(--rey-ember); stroke-width: 2; stroke-dasharray: 8 6; }
+.draw-in { stroke-dasharray: var(--len); stroke-dashoffset: var(--len); animation: draw 450ms ease-out forwards; }
+@keyframes draw { to { stroke-dashoffset: 0; } }
+@media (prefers-reduced-motion: reduce) { .draw-in { animation: none; stroke-dashoffset: 0; } }
+/* Handwriting: pen strokes written in one after another (timing set per stroke in overlay.js). */
+.ink { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.ink.halo { stroke: rgba(255, 255, 255, 0.8); }
+.write-in { stroke-dasharray: var(--len); stroke-dashoffset: var(--len); animation-name: draw; animation-timing-function: linear; animation-fill-mode: forwards; }
+/* The writing's close button: faint until the pointer is on it. */
+.close { cursor: pointer; opacity: 0.55; transition: opacity 120ms; }
+.close:hover { opacity: 1; }
+.close circle { fill: rgba(17, 24, 39, 0.78); stroke: rgba(255, 255, 255, 0.9); stroke-width: 1.5; }
+.close path { stroke: #fff; stroke-width: 2.2; stroke-linecap: round; fill: none; }
+@media (prefers-reduced-motion: reduce) { .write-in { animation: none; stroke-dashoffset: 0; } }
+.pill rect { fill: #ff5a7a; }
+.pill text { fill: #fff; font: 600 15px var(--font-ui); dominant-baseline: middle; }
+.badge circle { fill: #ff5a7a; stroke: #fff; stroke-width: 2; }
+.badge text { fill: #fff; font: 600 13px var(--font-ui); text-anchor: middle; dominant-baseline: central; }
+#regionHint {
+  position: fixed; top: 90px; left: 50%; transform: translateX(-50%);
+  background: rgba(22, 21, 19, 0.95); color: var(--rey-text); padding: 8px 16px; border-radius: 10px; border: 1px solid var(--rey-hairline-2);
+  font: 14px var(--font-ui);
+}
+.marker { opacity: 0.36; animation: wipe 380ms ease-out both; transform-box: fill-box; transform-origin: left; }
+@keyframes wipe { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@media (prefers-reduced-motion: reduce) { .marker { animation: none; } }
+
+/* ---- Cursor buddy (idea from Clicky by Farza, MIT) ---- */
+#buddy { position: fixed; left: 0; top: 0; width: 26px; height: 26px; margin: -13px 0 0 -13px; pointer-events: none; will-change: transform; }
+#buddy[hidden], #bubble[hidden] { display: none; }
+#buddy .tri { width: 26px; height: 26px; transform: rotate(var(--rot, 0deg)); filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.45)); transition: opacity 150ms var(--rey-ease); }
+#buddy .tri path { fill: var(--rey-ember); stroke: #fff4e8; stroke-width: 1.2; stroke-linejoin: round; }
+#buddy .wave, #buddy .spin { position: absolute; inset: 0; opacity: 0; transition: opacity 150ms; }
+#buddy .wave { display: flex; align-items: center; justify-content: center; gap: 2px; }
+#buddy .wave i { width: 3px; height: 8px; border-radius: 2px; background: var(--rey-ember); box-shadow: 0 1px 2px rgba(0, 0, 0, 0.45); animation: buddywave 0.9s ease-in-out infinite; }
+#buddy .wave i:nth-child(2) { animation-delay: 0.12s; } #buddy .wave i:nth-child(3) { animation-delay: 0.24s; }
+#buddy .wave i:nth-child(4) { animation-delay: 0.36s; } #buddy .wave i:nth-child(5) { animation-delay: 0.48s; }
+#buddy .spin { border-radius: 50%; border: 3px solid rgba(240, 138, 60, 0.25); border-top-color: var(--rey-ember); animation: buddyspin 0.8s linear infinite; }
+#buddy[data-state="listening"] .tri, #buddy[data-state="dictating"] .tri,
+#buddy[data-state="thinking"] .tri, #buddy[data-state="transcribing"] .tri { opacity: 0; }
+#buddy[data-state="listening"] .wave, #buddy[data-state="dictating"] .wave { opacity: 1; }
+#buddy[data-state="thinking"] .spin, #buddy[data-state="transcribing"] .spin { opacity: 1; }
+#buddy[data-state="speaking"] .tri { animation: buddypulse 1.2s ease-in-out infinite; }
+@keyframes buddywave { 0%, 100% { height: 5px; } 50% { height: 18px; } }
+@keyframes buddyspin { to { transform: rotate(360deg); } }
+@keyframes buddypulse { 50% { opacity: 0.7; } }
+#bubble {
+  position: fixed; left: 0; top: 0; padding: 5px 11px; border-radius: 12px; background: var(--rey-raised); color: var(--rey-text); border: 1px solid rgba(240, 138, 60, 0.6);
+  font: 500 14px var(--font-ui); white-space: nowrap; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+  transform-origin: left center; transition: transform 220ms var(--rey-ease), opacity 220ms var(--rey-ease); pointer-events: none;
+}
+@media (prefers-reduced-motion: reduce) { #buddy .wave i, #buddy .spin, #buddy[data-state="speaking"] .tri { animation: none; } }
+
+/* Orange edge glow while Rey is controlling the computer (like Claude's computer use).
+   The overlay is excluded from screen captures, so the model never sees it. */
+#glow {
+  position: fixed; inset: 0; pointer-events: none; border-radius: 0;
+  box-shadow: inset 0 0 0 3px rgba(240, 138, 60, 0.95), inset 0 0 36px 10px rgba(240, 138, 60, 0.5);
+  animation: glow 1.8s ease-in-out infinite alternate;
+}
+#glow[hidden] { display: none; }
+@keyframes glow { from { opacity: 0.6; } to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { #glow { animation: none; } }
+/* Exact graph marks: dashed reading guides (no draw-in, so the dashes stay dashes). */
+.graph-guide { stroke-width: 2; stroke-dasharray: 7 5; opacity: 0.9; }
+/* Shaded inequality regions and region/shape names on graphs. */
+.graph-fill { fill-opacity: 0.22; stroke: none; }
+.graph-tag { font: 600 22px var(--font-display); text-anchor: middle; dominant-baseline: central; paint-order: stroke; stroke: rgba(255, 255, 255, 0.9); stroke-width: 4px; }

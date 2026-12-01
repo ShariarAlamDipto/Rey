@@ -1,0 +1,25 @@
+{
+  "name": "rey",
+  "productName": "Rey",
+  "version": "0.2.0",
+  "private": true,
+  "description": "Rey: a voice-first Windows screen companion powered by your local Claude Code or Codex sign-in (no API keys).",
+  "main": "src/main/main.js",
+  "scripts": {
+    "start": "node scripts/launch.js",
+    "doctor": "node scripts/doctor.js",
+    "test": "node --test \"test/*.test.js\"",
+    "test:visual": "node scripts/launch.js scripts/visual-regression.js",
+    "test:ui": "node scripts/launch.js scripts/ui-regression.js",
+    "test:smoke": "node scripts/launch.js scripts/smoke.js",
+    "test:live": "node scripts/live-check.js"
+  },
+  "license": "MIT",
+  "devDependencies": {
+    "electron": "45.2.1",
+    "hersheytext": "2.0.0"
+  },
+  "dependencies": {
+    "three": "0.187.0"
+  }
+}

@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; font-src 'self'; script-src 'self'; style-src 'self'">
+  <title>Rey needs your OK</title>
+  <link rel="stylesheet" href="ask.css">
+</head>
+<body>
+  <div class="ask" id="ask" data-kind="approval" role="alertdialog" aria-labelledby="title" aria-describedby="detail">
+    <div class="orb" aria-hidden="true"></div>
+    <div class="text">
+      <b id="title"></b>
+      <span id="detail"></span>
+    </div>
+    <button id="denyBtn" type="button"></button>
+    <button id="allowBtn" class="primary" type="button"></button>
+  </div>
+  <script src="ask.js"></script>
+</body>
+</html>

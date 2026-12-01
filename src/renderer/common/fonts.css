@@ -1,0 +1,22 @@
+/* Rey's type: Instrument Sans for the interface, Boska for the wordmark and headlines only.
+   Instrument Sans: The Instrument Sans Project Authors, SIL Open Font License 1.1 (assets/fonts/InstrumentSans-OFL.txt).
+   Boska: Barbara Bigosinska / Indian Type Foundry (fontshare.com/fonts/boska), ITF Free Font License (assets/fonts/Boska-LICENSE.txt). */
+@font-face {
+  font-family: "Instrument Sans";
+  src: url("../assets/fonts/InstrumentSans-Variable.ttf") format("truetype");
+  font-weight: 400 700;
+  font-stretch: 75% 100%;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Boska";
+  src: url("../assets/fonts/Boska-Variable.woff2") format("woff2");
+  font-weight: 200 900;
+  font-style: normal;
+  font-display: swap;
+}
+:root {
+  --font-ui: "Instrument Sans", "Segoe UI", system-ui, sans-serif;
+  --font-display: "Boska", Georgia, "Times New Roman", serif;
+}

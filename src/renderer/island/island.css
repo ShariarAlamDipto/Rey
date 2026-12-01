@@ -1,0 +1,159 @@
+@import url("../common/theme.css");
+:root {
+  --text: #fffaf4;
+  --muted: rgba(255, 244, 232, 0.82);
+  /* Clear glass has no backdrop of its own, so text carries a soft shadow to read over anything. */
+  --legible: 0 1px 2px rgba(40, 22, 10, 0.70), 0 0 10px rgba(40, 22, 10, 0.50);
+  /* Soft, warm state colours (no neon): they tint the orb and the glow. */
+  --ready: #7aa874;
+  --attention: #e3a03a;
+  --offline: #cf6650;
+  --checking: #b8a088;
+  --listen: #f08a3c;
+  --think: #e59a5e;
+  --speak: #f2a541;
+  --drive: #df7438;
+  --dictate: #d77f68;
+  --accent: var(--rey-ember);
+  --dot: var(--checking);
+  /* Liquid glass: almost clear, with the shape drawn by light. A bright specular rim, a lensing
+     edge (light inside the top-left rim, shade inside the bottom-right) and a faint warm wash.
+     (A transparent window cannot blur the desktop behind it, so the clarity is real.) */
+  --glass:
+    radial-gradient(120% 140% at 20% 0%, rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0.04) 45%, transparent 70%),
+    linear-gradient(180deg, rgba(255, 246, 236, 0.06) 0%, rgba(255, 220, 190, 0.12) 100%),
+    rgba(45, 28, 16, 0.14); /* a whisper of smoke so white text survives bright backgrounds */
+  --glass-rim: rgba(255, 255, 255, 0.55);
+  --glass-depth:
+    inset 1px 1px 0 rgba(255, 255, 255, 0.70),
+    inset -1px -1px 0 rgba(255, 255, 255, 0.25),
+    inset 0 -10px 18px -12px rgba(255, 255, 255, 0.45),
+    inset 6px 0 10px -8px rgba(255, 255, 255, 0.30),
+    inset -6px 0 10px -8px rgba(0, 0, 0, 0.18),
+    0 10px 26px -12px rgba(30, 15, 5, 0.40);
+  --drop: 200ms var(--rey-ease); /* one ease-out for the drop, no overshoot */
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; background: transparent; overflow: hidden; user-select: none; }
+body { font: 12px/1.2 var(--font-ui); color: var(--text); text-shadow: var(--legible); }
+
+/* State colours live on body so the pill and the dock share them. */
+body[data-level="ready"] { --dot: var(--ready); }
+body[data-level="attention"] { --dot: var(--attention); }
+body[data-level="offline"] { --dot: var(--offline); }
+body[data-state="listening"], body[data-state="confirming"] { --dot: var(--listen); }
+body[data-state="transcribing"], body[data-state="thinking"] { --dot: var(--think); }
+body[data-state="speaking"] { --dot: var(--speak); }
+body[data-state="driving"], body[data-state="countdown"] { --dot: var(--drive); }
+body[data-state="dictating"] { --dot: var(--dictate); }
+body[data-state="error"] { --dot: var(--offline); }
+
+/* ---- The pill: all that shows until the pointer touches it ---------------------------- */
+.pill {
+  position: absolute; top: 0; left: 50%; width: 44px; height: 14px; padding: 0 0 3px;
+  display: flex; align-items: center; justify-content: center; cursor: pointer;
+  border-radius: 0 0 10px 10px; background: var(--glass); border: 1px solid var(--glass-rim); border-top: none;
+  box-shadow: var(--glass-depth);
+  transform: translateX(-50%); transform-origin: 50% 0;
+  transition: transform var(--drop), opacity 220ms ease;
+}
+/* Status lights are clear glass beads tinted at the rim, never solid dots. */
+.pill-orb { width: 7px; height: 7px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, rgba(255,255,255,0.75) 0%, color-mix(in srgb, var(--dot) 30%, transparent) 55%, transparent 75%); border: 1.5px solid var(--dot); box-shadow: 0 0 8px color-mix(in srgb, var(--dot) 60%, transparent), inset 0 0 4px color-mix(in srgb, var(--dot) 50%, transparent); transition: border-color 200ms, box-shadow 200ms; }
+.lip {
+  position: absolute; left: 50%; bottom: 1px; width: 16px; height: 2px; border-radius: 1px;
+  transform: translateX(-50%); background: rgba(255, 255, 255, 0.55); box-shadow: 0 0 3px rgba(40, 22, 10, 0.35);
+  transition: background 200ms, box-shadow 200ms;
+}
+body.expanded .pill { opacity: 0; transform: translateX(-50%) scale(4, 2.6); pointer-events: none; }
+
+/* ---- The dock: drops down out of the pill ----------------------------------------------- */
+.island {
+  position: absolute; top: 0; left: 50%; height: 38px;
+  display: flex; align-items: flex-start; gap: 6px; padding: 6px 10px 0;
+  border-radius: 0 0 16px 16px; cursor: pointer;
+  background: var(--glass); border: 1px solid var(--glass-rim); border-top: none;
+  box-shadow: var(--glass-depth);
+  transform: translateX(-50%) scale(0.22, 0.46); transform-origin: 50% 0; opacity: 0; pointer-events: none;
+  transition: transform var(--drop), opacity 200ms ease;
+}
+body.expanded .island { transform: translateX(-50%) scale(1); opacity: 1; pointer-events: auto; }
+.island.dragging { cursor: grabbing; }
+
+/* While Rey works, warm light spills out from under the glass in the state's colour. */
+.glow {
+  position: absolute; left: 50%; top: calc(100% - 3px); width: 180px; height: 52px; pointer-events: none;
+  transform: translateX(-50%); opacity: 0; border-radius: 50%; z-index: -1;
+  /* Pre-softened gradient, no filter: a blur(8px) under an endless animation re-rasterised the
+     glow every frame while Rey worked. will-change keeps the breathing on the compositor. */
+  background: radial-gradient(ellipse 54% 76% at 50% 0%, var(--dot) 0%, color-mix(in srgb, var(--dot) 55%, transparent) 22%, color-mix(in srgb, var(--dot) 22%, transparent) 48%, transparent 78%);
+  will-change: opacity; transition: opacity 300ms;
+}
+.pill .glow { width: 90px; height: 34px; }
+body.working .glow { opacity: 0.9; animation: breathe 2.4s ease-in-out infinite; }
+body.working :is(.pill, .island) { border-color: color-mix(in srgb, var(--dot) 45%, white); }
+body.working .lip { background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--dot) 80%, white) 50%, transparent); box-shadow: 0 0 10px color-mix(in srgb, var(--dot) 70%, transparent); }
+@keyframes breathe { 0%, 100% { opacity: 0.6; } 50% { opacity: 1; } }
+
+.orb { position: relative; width: 16px; height: 16px; flex: none; margin-top: 5px; }
+.orb .core { position: absolute; inset: 4px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, rgba(255,255,255,0.75) 0%, color-mix(in srgb, var(--dot) 30%, transparent) 55%, transparent 75%); border: 1.5px solid var(--dot); box-shadow: 0 0 8px color-mix(in srgb, var(--dot) 60%, transparent), inset 0 0 4px color-mix(in srgb, var(--dot) 50%, transparent); transition: border-color 200ms, box-shadow 200ms; }
+.orb .ring { position: absolute; inset: 0; border-radius: 50%; border: 1px solid var(--dot); opacity: 0.45; }
+.island[data-state="listening"] .ring, .island[data-state="dictating"] .ring, .island[data-state="confirming"] .ring,
+.island[data-state="driving"] .ring, .island[data-state="countdown"] .ring { animation: pulse 1.1s ease-out infinite; }
+.island[data-state="thinking"] .ring, .island[data-state="transcribing"] .ring {
+  border-color: transparent; border-top-color: var(--dot); opacity: 1; animation: spin 0.9s linear infinite;
+}
+@keyframes pulse { from { transform: scale(0.8); opacity: 0.8; } to { transform: scale(1.45); opacity: 0; } }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* Status text is for screen readers and the tooltip only: nothing is written on the island. */
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+/* Level bars share the orb's spot (no empty gap in the dock); the orb steps aside while they move. */
+.island { --orb-left: 10px; }
+#wave { position: absolute; left: var(--orb-left); top: 8px; width: 16px; height: 12px; pointer-events: none; }
+:is(body[data-state="listening"], body[data-state="speaking"], body[data-state="dictating"]) .orb { opacity: 0; }
+.orb { transition: opacity 150ms; }
+/* PC access on: an ember ring around the orb (it used to be written next to the name). */
+body.pc-on :is(.orb .ring, .pill-orb) { box-shadow: 0 0 0 1.5px var(--drive), 0 0 6px var(--drive); }
+body.pc-on .orb .ring { opacity: 1; }
+
+.icons { display: flex; align-items: flex-start; gap: 5px; }
+/* Each control is a clear glass droplet; its width/height are driven by the magnifying spring. */
+.mini {
+  position: relative; width: 26px; height: 26px; border-radius: 50%; flex: none; cursor: pointer; padding: 0;
+  display: flex; align-items: center; justify-content: center; color: var(--text);
+  background:
+    radial-gradient(circle at 32% 22%, rgba(255,255,255,0.45) 0%, rgba(255,255,255,0.08) 38%, transparent 62%),
+    rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255,255,255,0.45);
+  box-shadow:
+    inset 1px 1px 0 rgba(255,255,255,0.55), inset -2px -3px 6px rgba(0,0,0,0.14),
+    inset 0 -6px 8px -6px rgba(255,255,255,0.40), 0 4px 10px -6px rgba(30,15,5,0.45);
+  transition: background 150ms var(--rey-ease), color 150ms var(--rey-ease);
+}
+.mini svg {
+  width: 55%; height: 55%; fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; /* Hicon sets its own 1.5 stroke */
+  pointer-events: none; filter: drop-shadow(0 1px 1.5px rgba(40,22,10,0.75)); /* one shadow pass: icons resize every frame while magnifying */
+}
+.mini:hover { background: radial-gradient(circle at 32% 22%, rgba(255,255,255,0.60) 0%, rgba(255,255,255,0.14) 40%, transparent 66%), rgba(255,255,255,0.12); }
+.mini.quit:hover { border-color: rgba(255,170,150,0.85); color: #ffd9cf; box-shadow: inset 1px 1px 0 rgba(255,255,255,0.55), inset 0 0 10px rgba(217,103,78,0.45), 0 0 12px rgba(217,103,78,0.35); }
+.mini:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+/* The mic is the same clear glass as the others; only its rim and light are warm. */
+.mini.mic { border-color: rgba(255,200,150,0.85); color: #ffe6cf; box-shadow: inset 1px 1px 0 rgba(255,255,255,0.55), inset 0 0 10px rgba(243,145,72,0.35), 0 4px 10px -6px rgba(30,15,5,0.45); }
+.mini.mic.held { border-color: #ffc894; box-shadow: inset 0 0 14px rgba(243,145,72,0.60), 0 0 0 3px rgba(240,138,60,0.25), 0 0 18px rgba(240,138,60,0.55); }
+
+/* Labels drop below the icon (the dock hangs from the top, so there is no room above). */
+.tip {
+  position: absolute; top: calc(100% + 5px); left: 50%; padding: 2px 7px; border-radius: 8px;
+  white-space: pre; font-size: 11px; color: var(--text); pointer-events: none;
+  background: radial-gradient(120% 160% at 20% 0%, rgba(255,255,255,0.22), rgba(255,255,255,0.05) 60%), rgba(40, 24, 12, 0.18);
+  border: 1px solid rgba(255,255,255,0.50);
+  box-shadow: inset 1px 1px 0 rgba(255,255,255,0.45), 0 4px 12px -6px rgba(30,15,5,0.45);
+  opacity: 0; transform: translate(-50%, -8px); transition: opacity 180ms var(--rey-ease), transform 180ms var(--rey-ease);
+}
+.mini:hover .tip { opacity: 1; transform: translate(-50%, 0); }
+
+@media (prefers-reduced-motion: reduce) {
+  .ring { animation: none !important; }
+  .island, .pill, .lip, .tip { transition: none; }
+  body.working .glow { animation: none; opacity: 0.85; }
+}

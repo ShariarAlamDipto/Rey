@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; font-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; connect-src 'none'">
+  <title>Rey 3D Studio</title>
+  <link rel="stylesheet" href="studio.css">
+</head>
+<body>
+  <aside class="tools" aria-label="Tools">
+    <div class="group">
+      <label class="sr" for="shape">Object</label>
+      <select id="shape" title="New object"></select>
+      <div class="pair">
+        <button id="newBtn" title="New project with the selected object">New</button>
+        <button id="openBtn" title="Open project (Ctrl+O)">Open</button>
+      </div>
+      <div class="pair">
+        <button id="saveBtn" title="Save (Ctrl+S)">Save</button>
+        <button id="saveAsBtn" title="Save as…">Save as</button>
+      </div>
+      <button id="exportBtn" title="Export a PNG preview">Export PNG</button>
+    </div>
+
+    <div class="group" role="radiogroup" aria-label="Tool">
+      <button class="tool active" data-mode="draw" title="Draw on the surface (B)"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><g stroke="none" fill="none" fill-rule="nonzero" stroke-linecap="round" stroke-width="1"><g fill-rule="evenodd" transform="translate(6, 4)" stroke="currentColor"><g fill-rule="nonzero" stroke-width="1.5"><path d="M4.40990019,2.71502805 C5.35270917,1.08203506 5.82411373,0.265538499 6.62431288,0.0511257946 C7.42451203,-0.163286909 8.2410084,0.308117568 9.8740015,1.25092661 C11.5069946,2.19373566 12.3234911,2.66514027 12.5379038,3.46533942 C12.7523165,4.26553857 12.2809124,5.08203506 11.3381033,6.71502829 L7.53966522,13.294116 C7.19227555,13.8958126 7.01858047,14.1966607 6.76023865,14.4186354 C6.50189668,14.6406099 6.17832536,14.7670268 5.53118277,15.0198603 C3.38189435,15.8595701 2.30724967,16.2794247 1.4747833,15.7988005 C0.642317295,15.3181755 0.468598828,14.1775787 0.121164694,11.8963852 C0.0165535957,11.2095265 -0.0357518345,10.8660966 0.0273127854,10.5313787 C0.090377517,10.1966609 0.264072329,9.89581245 0.611461937,9.29411602 L4.40990019,2.71502805 Z"/><line x1="11.3381033" y1="6.71502829" x2="4.40990019" y2="2.71502805"/></g></g></g></svg>Draw</button>
+      <button class="tool" data-mode="erase" title="Erase whole strokes (E)"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><g stroke="none" fill="none" fill-rule="nonzero" stroke-linecap="round" stroke-width="1"><g fill-rule="evenodd" transform="translate(4, 2)" stroke="currentColor"><g fill-rule="nonzero" stroke-width="1.5"><path d="M4,4 C4,1.79086113 5.79086113,0 8,0 C10.2091389,0 12,1.79086113 12,4 L12,5 L4,5 L4,4 Z"/><path d="M1,7 C1.09292242,7.97799605 1.261565,9.18978977 1.4828012,10.7794981 L1.74513626,12.6645241 C2.03025287,14.7132497 2.17281091,15.7376127 2.4750824,16.5603256 C3.04033267,18.0988064 4.01742363,19.2447023 5.18364668,19.7368317 C5.80729008,20 6.53820467,20 8,20 C9.46179438,20 10.1927099,20 10.8163528,19.7368317 C11.9825764,19.2447023 12.9596672,18.0988064 13.5249176,16.5603256 C13.8271885,15.7376127 13.9697475,14.7132478 14.2548647,12.6645184 L14.5171995,10.7794905 C14.7384348,9.18978548 14.9070768,7.97799385 15,7 M16,5 L0,5"/></g></g></g></svg>Erase</button>
+      <button class="tool" data-mode="orbit" title="Rotate the view (O, or hold Space)"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><g stroke="none" fill="none" fill-rule="nonzero" stroke-linecap="round" stroke-width="1"><g fill-rule="evenodd" transform="translate(2, 1)" stroke="currentColor"><path d="M0,11 C0,16.5228481 4.47715235,21 10,21 C13.0413027,21 15.7655048,19.6423264 17.5995865,17.5 L18.1136227,16.8512306 C18.1644392,16.9037153 18.2123672,16.9590218 18.2571716,17.0169163 C18.6763173,17.5585211 18.6727851,18.350306 18.66572,19.9338741 C18.6628998,20.5659681 18.1482002,21.0760952 17.5161062,21.073275 C17.314633,21.0723761 17.116967,21.0183093 16.9430849,20.9165386 M20,11 C20,5.47715235 15.5228481,1 10,1 C6.95869732,1 4.23449564,2.35767269 2.40041423,4.5 L1.82951748,5.09230471 C1.76989084,5.03277465 1.71406049,4.96944361 1.66238403,4.90266943 C1.24323836,4.36106461 1.24677082,3.56928039 1.25383592,1.98571229 C1.25665173,1.35458514 1.77056405,0.845238164 2.4016912,0.848053982 C2.60336946,0.848953784 2.80121744,0.903211197 2.97514151,1.00531578 M4.93383646,5.66571331 L4.93383646,5.66571331 L4.93383646,5.66571331 C3.35027194,5.6727782 2.55848491,5.67631108 2.01688004,5.25716543 C1.95095487,5.20614604 1.88838599,5.15107785 1.82951748,5.09230471 M14.9857197,16.2538738 L14.9857197,16.2538738 L14.9857197,16.2538738 C16.5692842,16.2468089 17.3610708,16.2432746 17.9026756,16.6624203 C17.9774805,16.7203117 18.0479631,16.7834157 18.1136227,16.8512306" stroke-width="1.5" fill-rule="nonzero"/></g></g></svg>Orbit</button>
+    </div>
+
+    <div class="group">
+      <label>Colour <input type="color" id="color" value="#ff4d6d"></label>
+      <label>Size <input type="range" id="size" min="1" max="30" value="6"></label>
+      <label>Opacity <input type="range" id="opacity" min="10" max="100" value="100"></label>
+      <label class="check"><input type="checkbox" id="pressure" checked> Pen pressure</label>
+      <div class="swatches" id="swatches"></div>
+    </div>
+
+    <div class="group pair">
+      <button id="undoBtn" title="Undo (Ctrl+Z)"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><g stroke="none" fill="none" fill-rule="nonzero" stroke-linecap="round" stroke-width="1"><g fill-rule="evenodd" transform="translate(4, 5)" stroke="currentColor"><path d="M5.0594562,14 L10.0000486,14 L10.0000486,14 C12.7614717,14 15.0000486,11.7614255 15.0000486,9 C15.0000486,6.23857832 12.7614717,4 10.0000486,4 L1.00004935,4 L0,4 L0,4 C0,4.08372077 0.0053039249,4.16744152 0.0159117356,4.25066614 C0.102503397,4.93001938 0.664877176,5.48739779 1.78962469,6.60215378 L1.82114965,6.63339869 C2.17525499,6.98435837 2.42151069,7.2958373 2.59776919,7.62123839 C2.77402769,7.94663947 2.87642642,8.28213446 2.91191725,8.65050021 C2.94740809,9.01886596 2.91705754,9.41476978 2.81928552,9.90365005 M1.78962445,1.39784658 L1.78962445,1.39784658 L1.78962445,1.39784658 C0.66487956,2.51260018 0.102503551,3.06997973 0.0159117784,3.7493329 C0.0053039128,3.83255783 0,3.91627891 0,4" stroke-width="1.5" fill-rule="nonzero"/></g></g></svg>Undo</button>
+      <button id="redoBtn" title="Redo (Ctrl+Y)"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><g stroke="none" fill="none" fill-rule="nonzero" stroke-linecap="round" stroke-width="1"><g fill-rule="evenodd" transform="translate(5, 5)" stroke="currentColor"><path d="M12.8244381,6.60215378 L12.8244381,6.60215378 L12.8244381,6.60215378 C13.9491854,5.48739767 14.5115585,4.93001938 14.5981503,4.25066614 C14.6087579,4.16744188 14.6140623,4.08372142 14.6140623,4 C14.6140623,3.91627946 14.608758,3.83255795 14.5981503,3.74933267 C14.5115585,3.06998181 13.9491749,2.51259255 12.8244381,1.39784658 C12.4997576,1.07605032 11.9756846,1.0783885 11.6538883,1.40306904 C11.5002569,1.55807746 11.4140625,1.76748922 11.4140625,1.98573271 M7.41461716,14 L5,14 L5,14 C2.23857689,14 0,11.761425 0,9 C0,6.23857737 2.23857689,4 5,4 L14,4 L14.6140623,4 L14.6140623,4" stroke-width="1.5" fill-rule="nonzero"/></g></g></svg>Redo</button>
+    </div>
+
+    <div class="group">
+      <span class="caption">View</span>
+      <div class="pad">
+        <span></span><button data-orbit="up" title="Rotate view up" aria-label="Rotate view up"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><g stroke="none" fill="none" fill-rule="nonzero" stroke-linecap="round" stroke-width="1"><g fill-rule="evenodd" transform="translate(7, 4)" stroke="currentColor"><path d="M5,0 L5,16 M1.74730778,2.23703098 L1.74730778,2.23703098 L1.74730778,2.23703098 C3.14075303,0.831096411 3.8374753,0.12812933 4.68666697,0.0198897906 C4.89472914,-0.00662995689 5.10527182,-0.00662993081 5.31333351,0.0198898725 C6.16252518,0.128129635 6.85924697,0.83109653 8.25269127,2.23703074 C8.65493658,2.64288125 8.652014,3.29797234 8.2461635,3.70021766 C8.05240301,3.89225696 7.7906383,4 7.51783393,4" stroke-width="1.5" fill-rule="nonzero"/></g></g></svg></button><span></span>
+        <button data-orbit="left" title="Rotate view left" aria-label="Rotate view left"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><g stroke="none" fill="none" fill-rule="nonzero" stroke-linecap="round" stroke-width="1"><g fill-rule="evenodd" transform="translate(4, 7)" stroke="currentColor"><path d="M0,5 L16,5 M2.23703122,8.25269222 L2.23703122,8.25269222 L2.23703122,8.25269222 C0.83109653,6.85924709 0.12812938,6.1625247 0.0198898036,5.31333303 C-0.00662995316,5.10527086 -0.00662993453,4.89472818 0.0198898595,4.68666649 C0.128129585,3.83747482 0.831096649,3.14075303 2.23703074,1.74730861 C2.64288127,1.3450633 3.29797237,1.34798591 3.70021768,1.75383643 C3.89225697,1.94759692 4,2.20936163 4,2.48216599" stroke-width="1.5" fill-rule="nonzero"/></g></g></svg></button>
+        <button id="resetView" title="Reset view" aria-label="Reset view"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><g stroke="none" fill="none" fill-rule="nonzero" stroke-linecap="round" stroke-width="1"><g fill-rule="evenodd" transform="translate(12, 11.5) scale(-1, 1) translate(-12, -11.5)translate(2, 1)" stroke="currentColor"><path d="M20,11 C20,16.5228481 15.5228481,21 10,21 C4.47715235,21 0,16.5228481 0,11 C0,5.47715235 4.47715235,1 10,1 C12.2516499,1 14.3294868,1.74417901 16.0009747,3 C16.7578259,3.56863666 17.4313641,4.24217439 18,4.99902534 L18.1249166,5.13636494 C18.2018482,5.06431958 18.2729813,4.98618773 18.337616,4.90266943 C18.7567616,4.36106461 18.7532292,3.56928039 18.7461641,1.98571229 C18.7458951,1.92542829 18.7945469,1.87634041 18.8548309,1.87607145 C18.9104847,1.87582315 18.9574138,1.91748582 18.9637607,1.97277709 M15.0661635,5.66571331 L15.0661635,5.66571331 L15.0661635,5.66571331 C16.6497281,5.6727782 17.4415151,5.67631108 17.98312,5.25716543 C18.032301,5.21910429 18.0796141,5.17878996 18.1249166,5.13636494" stroke-width="1.5" fill-rule="nonzero" transform="translate(10, 10.5) scale(-1, 1) translate(-10, -10.5)"/></g></g></svg></button>
+        <button data-orbit="right" title="Rotate view right" aria-label="Rotate view right"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><g stroke="none" fill="none" fill-rule="nonzero" stroke-linecap="round" stroke-width="1"><g fill-rule="evenodd" transform="translate(4, 7)" stroke="currentColor"><path d="M16,5 L0,5 M13.762969,1.74730754 L13.762969,1.74730754 L13.762969,1.74730754 C15.1689038,3.14075255 15.8718705,3.83747482 15.9801102,4.68666649 C16.0066299,4.89472866 16.0066299,5.10527134 15.9801102,5.31333303 C15.8718705,6.1625247 15.1689039,6.85924673 13.76297,8.25269127 C13.3571192,8.6549367 12.7020278,8.65201398 12.2997823,8.2461632 C12.107743,8.05240263 12,7.79063785 12,7.51783342" stroke-width="1.5" fill-rule="nonzero"/></g></g></svg></button>
+        <span></span><button data-orbit="down" title="Rotate view down" aria-label="Rotate view down"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><g stroke="none" fill="none" fill-rule="nonzero" stroke-linecap="round" stroke-width="1"><g fill-rule="evenodd" transform="translate(7, 4)" stroke="currentColor"><path d="M5,16 L5,0 M8.25269222,13.762969 L8.25269222,13.762969 L8.25269222,13.762969 C6.85924709,15.1689037 6.16252518,15.8718715 5.31333351,15.9801111 C5.10527134,16.0066309 4.89472866,16.00663 4.68666697,15.9801102 C3.8374753,15.8718705 3.14075303,15.1689041 1.74730861,13.76297 C1.34506319,13.3571192 1.34798593,12.7020277 1.75383673,12.2997823 C1.9475973,12.107743 2.20936207,12 2.48216649,12" stroke-width="1.5" fill-rule="nonzero"/></g></g></svg></button><span></span>
+      </div>
+      <div class="pair">
+        <button id="zoomIn" title="Zoom in">＋</button>
+        <button id="zoomOut" title="Zoom out">－</button>
+      </div>
+      <button id="turnObject" title="Turn the object itself 45° (ink stays attached)">Turn object 45°</button>
+      <button id="clearInk" title="Remove all ink (undoable)">Clear ink</button>
+    </div>
+  </aside>
+
+  <main class="stage" id="stage">
+    <canvas id="view"></canvas>
+    <canvas id="marks" aria-hidden="true"></canvas>
+    <div id="brushCursor" hidden></div>
+    <div class="intro" id="intro">
+      <h2>Draw on your 3D object</h2>
+      <ol>
+        <li><b>Draw</b> with the mouse or a tablet pen directly on the surface.</li>
+        <li>Hold <kbd>Space</kbd>, right-drag, or pick <b>Orbit</b> to rotate. Wheel or ＋/－ to zoom, middle-drag to pan.</li>
+        <li>Rotate away and back: your marks stay stuck to the surface.</li>
+        <li><kbd>Ctrl+Z</kbd> / <kbd>Ctrl+Y</kbd> undo and redo. <kbd>Ctrl+S</kbd> saves an editable project.</li>
+      </ol>
+      <button id="introClose">Got it</button>
+    </div>
+  </main>
+
+  <aside class="ask" aria-label="Ask AI">
+    <h3>Ask AI about this view</h3>
+    <p class="hint">Sends a picture of the current view (with your marks) to your selected AI runtime. Nothing is sent while you draw.</p>
+    <textarea id="askText" rows="4" placeholder="e.g. What shape is this? Where should I add detail next to the red marks?"></textarea>
+    <button id="askBtn" class="primary">Ask</button>
+    <div id="askAnswer" class="answer" aria-live="polite"></div>
+  </aside>
+
+  <footer class="status" id="statusBar">
+    <span id="fileName">Untitled</span>
+    <span id="inputInfo">Input: waiting for pointer</span>
+    <span id="perfInfo"></span>
+    <span id="message"></span>
+  </footer>
+  <script type="module" src="studio.js"></script>
+</body>
+</html>

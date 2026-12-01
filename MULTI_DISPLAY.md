@@ -1,0 +1,17 @@
+# Multiple-display capture and clipping
+
+The panel's **Screen to see** selector lists every connected display, plus **Screen under pointer**. Select a monitor to keep screen-enabled questions and clip selection on that monitor even while the Rey panel is on another monitor. **Clip this screen** opens the region overlay on the selected display. Drag an area, or click to capture the whole display.
+
+In pointer mode, move the pointer onto the desired monitor and use the region shortcut (normally Ctrl+Alt+S). The interface shows the actual registered shortcut if a fallback is in use. Existing microphone-only and unchecked **Include my screen** requests still send no screenshot.
+
+The display list updates on display addition, removal and metrics changes without restarting. Removing the selected display resets to pointer mode with a notice and invalidates cached screenshots. Changes affecting a captured/selected display cancel current work and region selection rather than using stale coordinates. Selecting another screen also clears the previous screenshot.
+
+Display selection uses stable display IDs rather than monitor ordering. Crops use display-local DIPs and convert using that monitor's scale factor. Capture source matching uses display IDs, including monitors at negative desktop coordinates. A missing secondary source never falls back to the primary display merely because only one capture source was returned. Source-list refreshes reject out-of-order results and are debounced during topology changes. Frames spanning a topology change are discarded.
+
+The existing single hidden grabber and drawing overlay are reused. Only the selected display is captured on request; the change does not keep streams or a renderer running for every monitor. In pointer mode, a temporary selection watcher moves the overlay to the pointer's monitor before dragging, independently of the optional cursor buddy. An explicitly selected monitor stays pinned. Once a drag starts, the display is locked until completion/cancellation. The watcher stops when clipping ends.
+
+Monitor-related window focus loss no longer closes clipping or clears its rectangle. Pointer capture retains the gesture, while a genuine pointer-cancellation event releases an unfinished drag and permits retry. Esc cancels explicitly; a temporary global Escape registration is attempted during clipping so it also works when the overlay has lost focus. Only a shortcut registered by clipping is unregistered when selection ends.
+
+This supports one selected display/region per request. A single stitched screenshot or drag spanning multiple monitors is not implemented. The native task executor continues operating on its task display; it does not independently switch monitors mid-task.
+
+Verification: 346 unit tests and 32 isolated UI checks passed. New cases exercise secondary selection, display ordering, added/removed monitors, negative origins, mixed DPI cropping, missing sources, removal during capture, stale source-list races, cached-image invalidation, clip targeting and trusted IPC. Follow-up regressions cover pre-drag monitor crossing, drag display locking, focus loss before/during a drag, retained rectangles, completion after blur and explicit Escape cancellation. Multi-monitor capture paths use synthetic display/source fixtures; physical two-monitor capture has not been exercised in this verification. The panel was rendered and visually inspected in `artifacts/ui-regression/screen-selector.png`.

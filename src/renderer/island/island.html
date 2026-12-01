@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; font-src 'self'; script-src 'self'; style-src 'self'; media-src 'self' blob:">
+  <title>Rey</title>
+  <link rel="stylesheet" href="island.css">
+</head>
+<body>
+  <!-- Icons: Hicon, Linear style (see THIRD_PARTY_NOTICES.md), inlined. A small pill hangs from the top edge; touching it drops the full dock down. -->
+  <div class="island" id="island" data-level="checking" data-state="idle" role="group" aria-label="Rey">
+    <div class="orb" aria-hidden="true"><span class="ring"></span><span class="core"></span></div>
+    <!-- No visible text: status is read out (sr-only) and shown in the tooltip; colour and glow show state. -->
+    <span class="sr-only" id="sub" aria-live="polite">Starting…</span>
+    <canvas id="wave" width="64" height="40" aria-hidden="true"></canvas>
+    <div class="icons" id="icons">
+      <button class="mini mic" id="micBtn" data-label="Hold to talk" aria-label="Hold to talk">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><g stroke="none" fill="none" fill-rule="nonzero" stroke-linecap="round" stroke-width="1"><g fill-rule="evenodd" transform="translate(4, 2)" stroke="currentColor"><g fill-rule="nonzero" stroke-width="1.5"><path d="M4,4 C4,1.79086089 5.79086113,0 8,0 C10.2091389,0 12,1.79086113 12,4 L12,8 C12,10.2091389 10.2091389,12 8,12 C5.79086113,12 4,10.2091389 4,8 L4,4 Z"/><path d="M16,8 C16,12.4182782 12.4182787,16 8,16 C3.58172226,16 0,12.4182782 0,8 M8,16 L8,19 L8,19.6538811 L8,19.6538811 C7.59271118,19.6538811 7.18542236,19.7036443 6.78732252,19.8031693 C6.58733079,19.8531672 6.38467411,19.7315732 6.33467615,19.5315815 C6.31306577,19.4451401 6.32309023,19.3538195 6.36293776,19.2741245 M9.21267796,19.8031693 L9.21267796,19.8031693 L9.21267796,19.8031693 C8.81457794,19.7036442 8.40728897,19.6538811 8,19.6538811"/></g></g></g></svg>
+        <span class="tip">Hold to talk</span>
+      </button>
+      <button class="mini" id="typeBtn" data-label="Type" aria-label="Type to Rey">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><g stroke="none" fill="none" fill-rule="nonzero" stroke-width="1"><g fill-rule="evenodd" transform="translate(1, 4)"><g stroke-linecap="round" fill-rule="nonzero" stroke="currentColor" stroke-width="1.5"><path d="M0,8 C0,5.19973755 0,3.7996062 0.544967413,2.73004746 C1.02433425,1.78923708 1.78923708,1.02433425 2.73004746,0.544967413 C3.7996062,0 5.19973731,0 8,0 L14,0 C16.8002627,0 18.200394,0 19.2699528,0.544967413 C20.2107632,1.02433425 20.9756655,1.78923708 21.4550323,2.73004746 C22,3.7996062 22,5.19973755 22,8 C22,10.8002625 22,12.200394 21.4550323,13.2699528 C20.9756655,14.2107632 20.2107632,14.9756655 19.2699528,15.4550323 C18.200394,16 16.8002627,16 14,16 L8,16 C5.19973731,16 3.7996062,16 2.73004746,15.4550323 C1.78923708,14.9756655 1.02433425,14.2107632 0.544967413,13.2699528 C0,12.200394 0,10.8002625 0,8 Z"/><path d="M15,11 L7,11 M15,5 L19,5"/></g><g transform="translate(3, 4)" fill="currentColor" fill-rule="nonzero"><path d="M2,7 C2,7.55228472 1.55228472,8 1,8 C0.447715282,8 0,7.55228472 0,7 C0,6.44771528 0.447715282,6 1,6 C1.55228472,6 2,6.44771528 2,7 Z"/><path d="M16,7 C16,7.55228472 15.5522847,8 15,8 C14.4477153,8 14,7.55228472 14,7 C14,6.44771528 14.4477153,6 15,6 C15.5522847,6 16,6.44771528 16,7 Z"/><path d="M6,1 C6,1.55228472 5.55228472,2 5,2 C4.44771528,2 4,1.55228472 4,1 C4,0.447715282 4.44771528,0 5,0 C5.55228472,0 6,0.447715282 6,1 Z"/><path d="M10,1 C10,1.55228472 9.55228472,2 9,2 C8.44771528,2 8,1.55228472 8,1 C8,0.447715282 8.44771528,0 9,0 C9.55228472,0 10,0.447715282 10,1 Z"/><path d="M2,1 C2,1.55228472 1.55228472,2 1,2 C0.447715282,2 0,1.55228472 0,1 C0,0.447715282 0.447715282,0 1,0 C1.55228472,0 2,0.447715282 2,1 Z"/></g></g></g></svg>
+        <span class="tip">Type</span>
+      </button>
+      <button class="mini" id="captureBtn" data-label="Capture" aria-label="Capture the screen">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><g stroke="none" fill="none" fill-rule="nonzero" stroke-linecap="round" stroke-width="1"><g fill-rule="evenodd" transform="translate(1, 3)" stroke="currentColor"><path d="M0,9 L22,9 M2,13 L2,13 L2,13 C2,15.7614238 4.23857641,18 7,18 L8,18 M8,0 L7,0 C4.23857617,0 2,2.23857689 2,5 C2,5.22876383 2.18544973,5.41421356 2.41421356,5.41421356 C2.52406983,5.41421356 2.62942667,5.37057333 2.70710678,5.29289322 M20,6 L20,5 C20,2.23857665 17.7614236,0 15,0 C14.7712362,5.55111512e-17 14.5857864,0.185449729 14.5857864,0.414213562 C14.5857864,0.524069829 14.6294267,0.62942667 14.7071068,0.707106781 M15,18 L15,18 L15,18 C17.7614238,18 20,15.7614236 20,13 L20,12" stroke-width="1.5" fill-rule="nonzero"/></g></g></svg>
+        <span class="tip">Capture</span>
+      </button>
+      <button class="mini" id="moreBtn" data-label="More" aria-label="More">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><g stroke="none" fill="none" fill-rule="nonzero" stroke-width="1"><g fill-rule="evenodd" transform="translate(2, 10)" stroke="currentColor"><g fill-rule="nonzero" stroke-width="1.5"><path d="M10,0 C11.1045696,0 12,0.895430326 12,2 C12,3.1045692 11.1045696,4 10,4 C8.89543045,4 8,3.10456944 8,2 C8,0.895430565 8.89543045,0 10,0 Z"/><path d="M2,0 C3.10456944,0 4,0.895430326 4,2 C4,3.1045692 3.10456955,4 2,4 C0.895430446,4 0,3.10456944 0,2 C0,0.895430565 0.895430326,0 2,0 Z"/><path d="M18,0 C19.1045696,0 20,0.895430326 20,2 C20,3.1045692 19.1045696,4 18,4 C16.8954304,4 16,3.10456944 16,2 C16,0.895430565 16.8954304,0 18,0 Z"/></g></g></g></svg>
+        <span class="tip">History &amp; settings</span>
+      </button>
+      <button class="mini quit" id="quitBtn" data-label="Quit" aria-label="Quit Rey">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><g stroke="none" fill="none" fill-rule="nonzero" stroke-linecap="round" stroke-width="1"><g fill-rule="evenodd" transform="translate(3, 3)" stroke="currentColor"><path d="M10,17.0003662 C9.16433948,17.6280555 8.12560546,18 7,18 L6,18 C5.0709939,18 4.60649061,18 4.21782684,17.9384422 C2.07836485,17.5995845 0.400415253,15.9216347 0.0615576915,13.7821722 C0,13.3935089 0,12.9290056 0,12 L0,6 C0,5.07099342 0,4.60649109 0.0615581088,4.21782684 C0.400415849,2.07836461 2.0783658,0.400415778 4.2178278,0.0615582466 C4.60649157,0 5.07099485,0 6,0 L7,0 C8.12560606,0 9.16434026,0.371945083 10,0.999634266 M9.38516481,9 L17,9 L18,9 L18,9 C18,8.91627971 17.99337,8.83255847 17.9801102,8.74933338 C17.8718706,8.06998014 17.1689035,7.51260233 15.762969,6.39784622 L15.662278,6.31800902 C15.2023896,5.95336659 14.8508652,5.74524653 14.4847952,5.60925455 C14.1187251,5.47326256 13.7509497,5.4195796 13.361281,5.44525891 C12.9716123,5.47093822 12.5752651,5.56989396 12.0303344,5.78786626 M15.762969,11.6021528 L15.762969,11.6021528 L15.762969,11.6021528 C17.1689014,10.4873993 17.8718704,9.93001986 17.9801102,9.25066662 C17.9933699,9.16744216 18,9.08372156 18,9" stroke-width="1.5" fill-rule="nonzero"/></g></g></svg>
+        <span class="tip">Quit Rey</span>
+      </button>
+    </div>
+    <span class="glow" aria-hidden="true"></span>
+  </div>
+  <div class="pill" id="pill" aria-hidden="true">
+    <span class="pill-orb"></span>
+    <span class="lip"></span>
+    <span class="glow"></span>
+  </div>
+  <script src="../common/recorder.js"></script>
+  <script src="dock-spring.js"></script>
+  <script src="island.js"></script>
+</body>
+</html>

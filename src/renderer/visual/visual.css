@@ -1,0 +1,56 @@
+@import url("../common/theme.css");
+:root { --bg: rgba(22, 21, 19, 0.97); --line: var(--rey-hairline-2); --text: var(--rey-text); --muted: var(--rey-text-2); --accent: var(--rey-ember); color-scheme: dark; }
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; background: transparent; overflow: hidden; }
+body { font: 13px/1.4 var(--font-ui); color: var(--text); padding: 2px; }
+.frame { height: 100%; display: flex; flex-direction: column; background: var(--bg); border: 1px solid var(--line); border-radius: 16px; overflow: hidden; }
+.bar { display: flex; align-items: center; gap: 8px; padding: 8px 8px 8px 16px; border-bottom: 1px solid var(--line); -webkit-app-region: drag; }
+.bar button { -webkit-app-region: no-drag; }
+.title { flex: 1; font: 600 16px/1.2 var(--font-display); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+button { font: inherit; color: inherit; background: var(--rey-raised); border: 1px solid var(--line); border-radius: 8px; padding: 4px 8px; min-height: 28px; cursor: pointer; transition: background 150ms var(--rey-ease); }
+button:hover:not(:disabled) { background: var(--rey-raised-2); }
+button .ic { color: var(--muted); }
+button:disabled { opacity: 0.4; cursor: default; }
+button:focus-visible { outline: 2px solid var(--accent); }
+.stage { position: relative; flex: 1; min-height: 0; touch-action: none; }
+#three, #diagram { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+#three[hidden], #diagram[hidden], .labels[hidden] { display: none !important; }
+.fidelity { margin: 0; padding: 4px 12px; color: var(--muted); font-size: 11px; }
+#three { cursor: grab; }
+#three:active { cursor: grabbing; }
+.labels { position: absolute; inset: 0; pointer-events: none; }
+.labels span {
+  position: absolute; transform: translate(-50%, -100%); background: rgba(22, 21, 19, 0.85); border: 1px solid var(--line);
+  padding: 1px 7px; border-radius: 8px; font-size: 12px; white-space: nowrap; transition: opacity 150ms;
+}
+.labels span.focus { border-color: var(--accent); color: #fff; background: #3a2617; }
+.labels.off span { opacity: 0; }
+.pick { position: absolute; left: 50%; bottom: 12px; transform: translateX(-50%); display: flex; gap: 8px; align-items: center; background: rgba(22, 21, 19, 0.95); border: 1px solid var(--line); border-radius: 12px; padding: 8px 8px 8px 12px; }
+.pick[hidden] { display: none; }
+.hint { position: absolute; left: 12px; bottom: 6px; margin: 0; color: var(--muted); font-size: 11px; pointer-events: none; }
+#diagram text { fill: var(--text); font: 600 26px var(--font-ui); dominant-baseline: middle; text-anchor: middle; }
+#diagram .part { cursor: pointer; transition: opacity 200ms, stroke-width 200ms; }
+#diagram .dim { opacity: 0.3; }
+#diagram .glow { stroke: #fff !important; stroke-width: 6; }
+/* Text that is being talked about: brighter, never outlined (an outline makes letters unreadable). */
+#diagram text.glow { stroke: none !important; fill: #fff; filter: drop-shadow(0 0 6px rgba(255,255,255,0.55)); }
+@keyframes grow { from { opacity: 0; transform: scale(0.6); } to { opacity: 1; transform: scale(1); } }
+#diagram .enter { animation: grow 350ms ease-out both; transform-box: fill-box; transform-origin: center; }
+@media (prefers-reduced-motion: reduce) { #diagram .enter { animation: none; } }
+/* Not drawn yet: parts and labels appear as Rey draws them in (visual.js). */
+#diagram .unbuilt { visibility: hidden; }
+
+/* Figure check report: what Rey read from the diagram and whether the 3D figure matches it. */
+.checks { margin: 0 12px 8px; font-size: 12px; color: var(--rey-text-2); background: rgba(76, 195, 138, 0.06); border: 1px solid rgba(76, 195, 138, 0.35); border-radius: 10px; padding: 4px 10px; }
+.checks[hidden] { display: none; }
+.checks.failed { background: rgba(229, 72, 77, 0.08); border-color: rgba(229, 72, 77, 0.5); }
+.checks summary { cursor: pointer; font-weight: 500; padding: 2px 0; }
+.checks ul { margin: 4px 0; padding-left: 4px; list-style: none; max-height: 140px; overflow-y: auto; }
+.checks li { padding: 1px 0; }
+.checks li.ok { color: var(--rey-positive); }
+.checks li.bad { color: #f07a7d; }
+.checks li.note { color: var(--rey-text-2); }
+.checks li.step { color: var(--rey-text); font-family: Consolas, monospace; }
+.labels .lbl-point { font-weight: 600; color: #fde68a; }
+.labels .lbl-edge, .labels .lbl-angle { font-size: 11px; opacity: 0.9; }
+.labels .lbl-north { color: #93c5fd; font-weight: 600; }

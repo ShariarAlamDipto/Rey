@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; font-src 'self'; script-src 'self'; style-src 'self'">
+  <title>Rey</title>
+  <link rel="stylesheet" href="card.css">
+</head>
+<body>
+  <div class="card" id="card">
+    <header class="top">
+      <nav class="tabs" role="tablist">
+        <button role="tab" data-view="home">Rey</button>
+        <button role="tab" data-view="sessions">Sessions</button>
+        <button role="tab" data-view="history">History</button>
+        <button role="tab" data-view="settings">Settings</button>
+      </nav>
+      <button id="quitBtn" title="Quit Rey completely">Quit Rey</button>
+      <button class="icon" id="closeBtn" title="Hide panel (Esc)" aria-label="Hide panel">✕</button>
+    </header>
+    <div class="screen-controls">
+      <label>Screen to see <select id="captureDisplay" aria-label="Screen to see"><option value="pointer">Screen under pointer</option></select></label>
+      <button id="clipDisplay">Clip this screen</button>
+      <p class="muted small" id="displayHint" role="status">Choose any connected screen, then clip an area or ask about it.</p>
+    </div>
+
+    <!-- Home: voice first, typing second -->
+    <section class="view" id="view-home">
+      <div class="banner" id="pcAccessPanel">
+        <b id="pcAccessState" role="status">PC access is off</b>
+        <p id="pcAccessHint">Grant access once to let Rey carry out your tasks for this session.</p>
+        <button class="primary" id="pcAccessButton">Give Rey access to use PC</button>
+      </div>
+      <div class="talk"><span class="mic"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><g stroke="none" fill="none" fill-rule="nonzero" stroke-linecap="round" stroke-width="1"><g fill-rule="evenodd" transform="translate(4, 2)" stroke="currentColor"><g fill-rule="nonzero" stroke-width="1.5"><path d="M4,4 C4,1.79086089 5.79086113,0 8,0 C10.2091389,0 12,1.79086113 12,4 L12,8 C12,10.2091389 10.2091389,12 8,12 C5.79086113,12 4,10.2091389 4,8 L4,4 Z"/><path d="M16,8 C16,12.4182782 12.4182787,16 8,16 C3.58172226,16 0,12.4182782 0,8 M8,16 L8,19 L8,19.6538811 L8,19.6538811 C7.59271118,19.6538811 7.18542236,19.7036443 6.78732252,19.8031693 C6.58733079,19.8531672 6.38467411,19.7315732 6.33467615,19.5315815 C6.31306577,19.4451401 6.32309023,19.3538195 6.36293776,19.2741245 M9.21267796,19.8031693 L9.21267796,19.8031693 L9.21267796,19.8031693 C8.81457794,19.7036442 8.40728897,19.6538811 8,19.6538811"/></g></g></g></svg></span><span><b>Hold to talk</b><small id="talkHint">Hold Right Ctrl: Rey listens and sees your screen. Hold the mic on the island: Rey just listens. Let go to send.</small></span></div>
+      <div class="banner" id="onlineBanner" hidden>
+        <b>Make Rey understand you instantly</b>
+        <p>Turn on Windows "Online speech recognition" (the same engine as Win+H voice typing). Words appear as you talk and Rey gets them about half a second after you let go. Your voice goes to Microsoft for recognition; until then Rey uses the slower offline Whisper.</p>
+        <button class="primary" id="openSpeechPrivacy">Open the Windows setting</button>
+      </div>
+      <div class="grid">
+        <button id="homeType"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><g stroke="none" fill="none" fill-rule="nonzero" stroke-width="1"><g fill-rule="evenodd" transform="translate(1, 4)"><g stroke-linecap="round" fill-rule="nonzero" stroke="currentColor" stroke-width="1.5"><path d="M0,8 C0,5.19973755 0,3.7996062 0.544967413,2.73004746 C1.02433425,1.78923708 1.78923708,1.02433425 2.73004746,0.544967413 C3.7996062,0 5.19973731,0 8,0 L14,0 C16.8002627,0 18.200394,0 19.2699528,0.544967413 C20.2107632,1.02433425 20.9756655,1.78923708 21.4550323,2.73004746 C22,3.7996062 22,5.19973755 22,8 C22,10.8002625 22,12.200394 21.4550323,13.2699528 C20.9756655,14.2107632 20.2107632,14.9756655 19.2699528,15.4550323 C18.200394,16 16.8002627,16 14,16 L8,16 C5.19973731,16 3.7996062,16 2.73004746,15.4550323 C1.78923708,14.9756655 1.02433425,14.2107632 0.544967413,13.2699528 C0,12.200394 0,10.8002625 0,8 Z"/><path d="M15,11 L7,11 M15,5 L19,5"/></g><g transform="translate(3, 4)" fill="currentColor" fill-rule="nonzero"><path d="M2,7 C2,7.55228472 1.55228472,8 1,8 C0.447715282,8 0,7.55228472 0,7 C0,6.44771528 0.447715282,6 1,6 C1.55228472,6 2,6.44771528 2,7 Z"/><path d="M16,7 C16,7.55228472 15.5522847,8 15,8 C14.4477153,8 14,7.55228472 14,7 C14,6.44771528 14.4477153,6 15,6 C15.5522847,6 16,6.44771528 16,7 Z"/><path d="M6,1 C6,1.55228472 5.55228472,2 5,2 C4.44771528,2 4,1.55228472 4,1 C4,0.447715282 4.44771528,0 5,0 C5.55228472,0 6,0.447715282 6,1 Z"/><path d="M10,1 C10,1.55228472 9.55228472,2 9,2 C8.44771528,2 8,1.55228472 8,1 C8,0.447715282 8.44771528,0 9,0 C9.55228472,0 10,0.447715282 10,1 Z"/><path d="M2,1 C2,1.55228472 1.55228472,2 1,2 C0.447715282,2 0,1.55228472 0,1 C0,0.447715282 0.447715282,0 1,0 C1.55228472,0 2,0.447715282 2,1 Z"/></g></g></g></svg>Type instead</button>
+        <button id="homeRegion"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><g stroke="none" fill="none" fill-rule="nonzero" stroke-linecap="round" stroke-width="1"><g fill-rule="evenodd" transform="translate(1, 3)" stroke="currentColor"><path d="M0,9 L22,9 M2,13 L2,13 L2,13 C2,15.7614238 4.23857641,18 7,18 L8,18 M8,0 L7,0 C4.23857617,0 2,2.23857689 2,5 C2,5.22876383 2.18544973,5.41421356 2.41421356,5.41421356 C2.52406983,5.41421356 2.62942667,5.37057333 2.70710678,5.29289322 M20,6 L20,5 C20,2.23857665 17.7614236,0 15,0 C14.7712362,5.55111512e-17 14.5857864,0.185449729 14.5857864,0.414213562 C14.5857864,0.524069829 14.6294267,0.62942667 14.7071068,0.707106781 M15,18 L15,18 L15,18 C17.7614238,18 20,15.7614236 20,13 L20,12" stroke-width="1.5" fill-rule="nonzero"/></g></g></svg>Ask about a region</button>
+        <button id="homeStudio"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><g stroke="none" fill="none" fill-rule="nonzero" stroke-width="1"><g fill-rule="evenodd" transform="translate(4, 4)" stroke="currentColor"><g fill-rule="nonzero" stroke-width="1.5"><path d="M0,3 C0,2.06811684 0,1.60217521 0.152240932,1.23463309 C0.355228841,0.744576931 0.744576931,0.355228841 1.23463309,0.152240932 C1.60217521,0 2.06811684,0 3,0 C3.93188316,0 4.39782491,0 4.76536703,0.152240932 C5.25542319,0.355228841 5.64477134,0.744576931 5.84775925,1.23463309 C6,1.60217521 6,2.06811684 6,3 C6,3.93188316 6,4.39782491 5.84775925,4.76536703 C5.64477134,5.25542319 5.25542319,5.64477134 4.76536703,5.84775925 C4.39782491,6 3.93188316,6 3,6 C2.06811684,6 1.60217521,6 1.23463309,5.84775925 C0.744576931,5.64477134 0.355228841,5.25542319 0.152240932,4.76536703 C0,4.39782491 0,3.93188316 0,3 Z"/><path d="M10,3 C10,2.06811684 10,1.60217521 10.1522408,1.23463309 C10.3552287,0.744576931 10.7445773,0.355228841 11.2346334,0.152240932 C11.6021756,0 12.0681168,0 13,0 C13.9318832,0 14.3978244,0 14.7653666,0.152240932 C15.2554227,0.355228841 15.6447713,0.744576931 15.8477592,1.23463309 C16,1.60217521 16,2.06811684 16,3 C16,3.93188316 16,4.39782491 15.8477592,4.76536703 C15.6447713,5.25542319 15.2554227,5.64477134 14.7653666,5.84775925 C14.3978244,6 13.9318832,6 13,6 C12.0681168,6 11.6021756,6 11.2346334,5.84775925 C10.7445773,5.64477134 10.3552287,5.25542319 10.1522408,4.76536703 C10,4.39782491 10,3.93188316 10,3 Z"/><path d="M0,13 C0,12.0681168 0,11.6021756 0.152240932,11.2346334 C0.355228841,10.7445773 0.744576931,10.3552287 1.23463309,10.1522408 C1.60217521,10 2.06811684,10 3,10 C3.93188316,10 4.39782491,10 4.76536703,10.1522408 C5.25542319,10.3552287 5.64477134,10.7445773 5.84775925,11.2346334 C6,11.6021756 6,12.0681168 6,13 C6,13.9318832 6,14.3978244 5.84775925,14.7653666 C5.64477134,15.2554227 5.25542319,15.6447713 4.76536703,15.8477592 C4.39782491,16 3.93188316,16 3,16 C2.06811684,16 1.60217521,16 1.23463309,15.8477592 C0.744576931,15.6447713 0.355228841,15.2554227 0.152240932,14.7653666 C0,14.3978244 0,13.9318832 0,13 Z"/><path d="M10,13 C10,12.0681168 10,11.6021756 10.1522408,11.2346334 C10.3552287,10.7445773 10.7445773,10.3552287 11.2346334,10.1522408 C11.6021756,10 12.0681168,10 13,10 C13.9318832,10 14.3978244,10 14.7653666,10.1522408 C15.2554227,10.3552287 15.6447713,10.7445773 15.8477592,11.2346334 C16,11.6021756 16,12.0681168 16,13 C16,13.9318832 16,14.3978244 15.8477592,14.7653666 C15.6447713,15.2554227 15.2554227,15.6447713 14.7653666,15.8477592 C14.3978244,16 13.9318832,16 13,16 C12.0681168,16 11.6021756,16 11.2346334,15.8477592 C10.7445773,15.6447713 10.3552287,15.2554227 10.1522408,14.7653666 C10,14.3978244 10,13.9318832 10,13 Z"/></g></g></g></svg>3D Studio</button>
+        <button id="homeStop"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><g stroke="none" fill="none" fill-rule="nonzero" stroke-width="1"><g fill-rule="evenodd" transform="translate(3, 3)" stroke="currentColor"><path d="M0,9 C0,5.25026774 0,3.3754015 0.954914927,2.06107378 C1.263313,1.63660023 1.63660023,1.263313 2.06107378,0.954914927 C3.3754015,0 5.25026774,0 9,0 C12.7497323,0 14.624598,0 15.9389257,0.954914927 C16.3633993,1.263313 16.7366878,1.63660023 17.0450859,2.06107378 C18,3.3754015 18,5.25026774 18,9 C18,12.7497323 18,14.624598 17.0450859,15.9389257 C16.7366878,16.3633993 16.3633993,16.7366878 15.9389257,17.0450859 C14.624598,18 12.7497323,18 9,18 C5.25026774,18 3.3754015,18 2.06107378,17.0450859 C1.63660023,16.7366878 1.263313,16.3633993 0.954914927,15.9389257 C0,14.624598 0,12.7497323 0,9 Z" stroke-width="1.5" fill-rule="nonzero"/></g></g></svg>Stop</button>
+        <button id="homeNewSession"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><g stroke="none" fill="none" fill-rule="nonzero" stroke-linecap="round" stroke-width="1"><g fill-rule="evenodd" transform="translate(2, 1)" stroke="currentColor"><path d="M0,11 C0,16.5228481 4.47715235,21 10,21 C13.0413027,21 15.7655048,19.6423264 17.5995865,17.5 L18.1136227,16.8512306 C18.1644392,16.9037153 18.2123672,16.9590218 18.2571716,17.0169163 C18.6763173,17.5585211 18.6727851,18.350306 18.66572,19.9338741 C18.6628998,20.5659681 18.1482002,21.0760952 17.5161062,21.073275 C17.314633,21.0723761 17.116967,21.0183093 16.9430849,20.9165386 M20,11 C20,5.47715235 15.5228481,1 10,1 C6.95869732,1 4.23449564,2.35767269 2.40041423,4.5 L1.82951748,5.09230471 C1.76989084,5.03277465 1.71406049,4.96944361 1.66238403,4.90266943 C1.24323836,4.36106461 1.24677082,3.56928039 1.25383592,1.98571229 C1.25665173,1.35458514 1.77056405,0.845238164 2.4016912,0.848053982 C2.60336946,0.848953784 2.80121744,0.903211197 2.97514151,1.00531578 M4.93383646,5.66571331 L4.93383646,5.66571331 L4.93383646,5.66571331 C3.35027194,5.6727782 2.55848491,5.67631108 2.01688004,5.25716543 C1.95095487,5.20614604 1.88838599,5.15107785 1.82951748,5.09230471 M14.9857197,16.2538738 L14.9857197,16.2538738 L14.9857197,16.2538738 C16.5692842,16.2468089 17.3610708,16.2432746 17.9026756,16.6624203 C17.9774805,16.7203117 18.0479631,16.7834157 18.1136227,16.8512306" stroke-width="1.5" fill-rule="nonzero"/></g></g></svg>Start another session</button>
+        <button id="homeCompact"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><g stroke="none" fill="none" fill-rule="nonzero" stroke-linecap="round" stroke-width="1"><g fill-rule="evenodd" transform="translate(3, 3)" stroke="currentColor"><g fill-rule="nonzero" stroke-width="1.5"><path d="M0,9 C0,5.25026774 0,3.3754015 0.954914927,2.06107378 C1.263313,1.63660023 1.63660023,1.263313 2.06107378,0.954914927 C3.3754015,0 5.25026774,0 9,0 C10.1689259,0 11.1556537,0 12,0.0289284289 C13.8641852,0.0927978978 15.0343211,0.297681212 15.9389257,0.954914927 C16.3633993,1.263313 16.7366878,1.63660023 17.0450859,2.06107378 C17.7023196,2.96567839 17.907202,4.13581443 17.9710712,6 C18,6.84434605 18,7.83107388 18,9 C18,12.7497323 18,14.624598 17.0450859,15.9389257 C16.7366878,16.3633993 16.3633993,16.7366878 15.9389257,17.0450859 C14.624598,18 12.7497323,18 9,18 C5.25026774,18 3.3754015,18 2.06107378,17.0450859 C1.63660023,16.7366878 1.263313,16.3633993 0.954914927,15.9389257 C0,14.624598 0,12.7497323 0,9 Z"/><path d="M12,0.0289284289 C12,0.938690573 12.0006427,1.39756376 12.0615587,1.78217268 C12.4004163,3.92163491 14.0783646,5.59958413 16.2178268,5.93844175 C16.6024358,5.99935778 17.0613089,6 17.9710712,6 M5,11 L11,11"/></g></g></g></svg>Compress context</button>
+      </div>
+      <p class="muted small" id="sessionInfo">Say “Start another session” to begin a fresh conversation.</p>
+      <div class="banner" id="voiceBanner" hidden>
+        <b>Get Rey's natural voice and fast offline listening</b>
+        <p>Free and offline: whisper.cpp base (listening) and Piper (speaking). About 167 MB, verified downloads. Larger models are optional.</p>
+        <button class="primary" id="setupVoices">Set up free voices</button>
+        <div class="progress" id="setupProgress" hidden><div class="bar"><span id="setupBar"></span></div><small id="setupLabel"></small></div>
+      </div>
+      <ul class="issues" id="issues"></ul>
+      <p class="status" id="statusLine"></p>
+    </section>
+
+    <section class="view" id="view-sessions" hidden>
+      <p class="muted small">Load a conversation to continue with its saved context and compression checkpoint. Only that session is sent with your next request.</p>
+      <div class="row"><button id="sessionsNew">New session</button><button id="sessionsRefresh">Refresh</button></div>
+      <p class="muted small" id="sessionsMessage" role="status"></p>
+      <ul class="history" id="sessionsList"></ul>
+      <p class="muted small">Delete removes the selected saved conversation from this PC. Clear History removes all saved sessions too.</p>
+    </section>
+
+    <!-- Typing -->
+    <section class="view" id="view-composer" hidden>
+      <div class="chips"><span class="chip" id="screenChip">Screen attached</span><span class="chip warn" id="captureChip" hidden></span><span class="chip live" id="listeningChip" hidden>Listening… or type below</span></div>
+      <textarea id="question" rows="3" placeholder="Type your question…  Enter to send · Shift+Enter for a new line"></textarea>
+      <div class="row">
+        <label class="check"><input type="checkbox" id="includeScreen" checked> Include my screen</label>
+        <span class="spacer"></span>
+        <button class="icon" id="composerMic" title="Speak instead" aria-label="Speak instead"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><g stroke="none" fill="none" fill-rule="nonzero" stroke-linecap="round" stroke-width="1"><g fill-rule="evenodd" transform="translate(4, 2)" stroke="currentColor"><g fill-rule="nonzero" stroke-width="1.5"><path d="M4,4 C4,1.79086089 5.79086113,0 8,0 C10.2091389,0 12,1.79086113 12,4 L12,8 C12,10.2091389 10.2091389,12 8,12 C5.79086113,12 4,10.2091389 4,8 L4,4 Z"/><path d="M16,8 C16,12.4182782 12.4182787,16 8,16 C3.58172226,16 0,12.4182782 0,8 M8,16 L8,19 L8,19.6538811 L8,19.6538811 C7.59271118,19.6538811 7.18542236,19.7036443 6.78732252,19.8031693 C6.58733079,19.8531672 6.38467411,19.7315732 6.33467615,19.5315815 C6.31306577,19.4451401 6.32309023,19.3538195 6.36293776,19.2741245 M9.21267796,19.8031693 L9.21267796,19.8031693 L9.21267796,19.8031693 C8.81457794,19.7036442 8.40728897,19.6538811 8,19.6538811"/></g></g></g></svg></button>
+        <button class="primary" id="sendBtn">Ask</button>
+      </div>
+    </section>
+
+    <!-- Reply -->
+    <section class="view" id="view-reply" hidden>
+      <p class="you" id="replyYou"></p>
+      <p class="warn" id="replyWarn" hidden></p>
+      <div class="thinking" id="replyPending" hidden><span class="dots"><i></i><i></i><i></i></span> <span id="replyPendingText">Rey is looking at your screen…</span></div>
+      <p class="speech" id="replySpeech"></p>
+      <pre class="details" id="replyDetails" hidden></pre>
+      <section class="math" id="replyMath" aria-label="Worked solution" hidden></section>
+      <div class="file-row" id="replyFile" hidden><span id="replyFileName"></span><button id="showPdfBtn"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><g stroke="none" fill="none" fill-rule="nonzero" stroke-linecap="round" stroke-width="1"><g fill-rule="evenodd" transform="translate(3, 1)" stroke="currentColor"><g fill-rule="nonzero" stroke-width="1.5"><path d="M0,12 C0,8.25026774 0,6.3754015 0.954914927,5.06107378 C1.263313,4.63660023 1.63660023,4.26331288 2.06107378,3.95491481 C2.08410034,3.93818503 2.10729902,3.9217483 2.13067675,3.90559959 C3.44167101,3 5.31596184,3 9,3 C12.6841543,3 14.5584466,3 15.8694468,3.90568519 C15.8927826,3.92180638 15.9159399,3.93821459 15.9389257,3.95491481 C16.3633993,4.26331288 16.7366878,4.63660023 17.0450859,5.06107378 C18,6.3754015 18,8.25026774 18,12 C18,15.7497323 18,17.624599 17.0450859,18.9389267 C16.7366878,19.3634003 16.3633993,19.7366878 15.9389257,20.0450859 C14.624598,21 12.7497323,21 9,21 C5.25026774,21 3.3754015,21 2.06107378,20.0450859 C1.63660023,19.7366878 1.263313,19.3634003 0.954914927,18.9389267 C0,17.624599 0,15.7497323 0,12 Z"/><path d="M2.13067675,3.90559959 C2.16108172,3.74566381 2.19856395,3.59712574 2.244771,3.45491505 C2.73936039,1.93272519 3.9327786,0.739306808 5.45496845,0.244717389 C6.20813107,0 7.13877201,0 9.00005341,0 C10.8613353,0 11.791976,0 12.5451384,0.244717389 C14.0673285,0.739306808 15.260746,1.93272519 15.7553358,3.45491505 C15.8015513,3.5971511 15.8390387,3.74571683 15.8694468,3.90568519 M5,15 L13,15"/></g></g></g></svg>Show in folder</button></div>
+      <div class="offer" id="taskOffer" hidden>
+        <p id="taskLead">Want me to do this for you?</p><p><b id="taskGoal"></b></p>
+        <div class="row">
+          <button class="primary" id="doItBtn">Yes, do it</button>
+          <button id="noThanksBtn">No thanks</button>
+        </div>
+        <small>Say "yes" or tap. Move your mouse or press Esc at any time to take over.</small>
+      </div>
+      <div class="row">
+        <small class="meta" id="replyMeta"></small>
+        <span class="spacer"></span>
+        <button id="followUpBtn"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><g stroke="none" fill="none" fill-rule="nonzero" stroke-linecap="round" stroke-width="1"><g fill-rule="evenodd" transform="translate(4, 2)" stroke="currentColor"><g fill-rule="nonzero" stroke-width="1.5"><path d="M4,4 C4,1.79086089 5.79086113,0 8,0 C10.2091389,0 12,1.79086113 12,4 L12,8 C12,10.2091389 10.2091389,12 8,12 C5.79086113,12 4,10.2091389 4,8 L4,4 Z"/><path d="M16,8 C16,12.4182782 12.4182787,16 8,16 C3.58172226,16 0,12.4182782 0,8 M8,16 L8,19 L8,19.6538811 L8,19.6538811 C7.59271118,19.6538811 7.18542236,19.7036443 6.78732252,19.8031693 C6.58733079,19.8531672 6.38467411,19.7315732 6.33467615,19.5315815 C6.31306577,19.4451401 6.32309023,19.3538195 6.36293776,19.2741245 M9.21267796,19.8031693 L9.21267796,19.8031693 L9.21267796,19.8031693 C8.81457794,19.7036442 8.40728897,19.6538811 8,19.6538811"/></g></g></g></svg>Follow up</button>
+        <button id="savePdfBtn" hidden><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><g stroke="none" fill="none" fill-rule="nonzero" stroke-linecap="round" stroke-width="1"><g fill-rule="evenodd" transform="translate(3, 3)" stroke="currentColor"><g fill-rule="nonzero" stroke-width="1.5"><path d="M0,9 C0,5.25026774 0,3.3754015 0.954914927,2.06107378 C1.263313,1.63660023 1.63660023,1.263313 2.06107378,0.954914927 C3.3754015,0 5.25026774,0 9,0 C10.1689259,0 11.1556537,0 12,0.0289284289 C13.8641852,0.0927978978 15.0343211,0.297681212 15.9389257,0.954914927 C16.3633993,1.263313 16.7366878,1.63660023 17.0450859,2.06107378 C17.7023196,2.96567839 17.907202,4.13581443 17.9710712,6 C18,6.84434605 18,7.83107388 18,9 C18,12.7497323 18,14.624598 17.0450859,15.9389257 C16.7366878,16.3633993 16.3633993,16.7366878 15.9389257,17.0450859 C14.624598,18 12.7497323,18 9,18 C5.25026774,18 3.3754015,18 2.06107378,17.0450859 C1.63660023,16.7366878 1.263313,16.3633993 0.954914927,15.9389257 C0,14.624598 0,12.7497323 0,9 Z"/><path d="M12,0.0289284289 C12,0.938690573 12.0006427,1.39756376 12.0615587,1.78217268 C12.4004163,3.92163491 14.0783646,5.59958413 16.2178268,5.93844175 C16.6024358,5.99935778 17.0613089,6 17.9710712,6 M8,9.12409994 L8,13.1999998 L8,14 L8,14 C8.08372096,14 8.16744193,13.9946967 8.25066662,13.9840889 C8.93002009,13.8974972 9.48739767,13.3351235 10.6021538,12.2103758 C11.3947561,11.4106691 11.4495766,10.1394921 10.7287651,9.27451824 M5.39784622,12.2103758 L5.39784622,12.2103758 L5.39784622,12.2103758 C6.51259995,13.3351212 7.06997967,13.8974971 7.7493329,13.9840889 C7.83255776,13.9946968 7.91627888,14 8,14"/></g></g></g></svg>Save as PDF</button>
+        <button id="copyReplyBtn">Copy</button>
+      </div>
+    </section>
+
+    <!-- Approval of a consequential action while working -->
+    <section class="view" id="view-approval" hidden>
+      <p class="warn">Rey needs your OK for this step</p>
+      <p><b id="approvalWhat"></b></p>
+      <p class="muted" id="approvalGoal"></p>
+      <div class="row">
+        <button class="primary" id="allowBtn">Allow this step</button>
+        <button id="denyBtn">Don't — stop</button>
+      </div>
+    </section>
+
+    <!-- Dictation fallback -->
+    <section class="view" id="view-dictation" hidden>
+      <p id="dictationReason"></p>
+      <pre class="details" id="dictationText"></pre>
+      <button class="primary" id="copyDictation">Copy text</button>
+    </section>
+
+    <section class="view" id="view-history" hidden>
+      <div class="row"><span class="spacer"></span><button id="clearHistory">Clear history</button></div>
+      <ol class="history" id="historyList"></ol>
+    </section>
+
+    <section class="view" id="view-settings" hidden>
+      <fieldset>
+        <legend>Brain (uses your existing sign-in, no API keys)</legend>
+        <label>Runtime
+          <select id="provider">
+            <option value="claude">Claude Code (recommended)</option>
+            <option value="codex">Codex (ChatGPT sign-in)</option>
+          </select>
+        </label>
+        <label>Claude model (blank = default; "sonnet" or "haiku" are faster)<input id="claudeModel" type="text" spellcheck="false"></label>
+        <label>Codex model (blank = default)<input id="codexModel" type="text" spellcheck="false"></label>
+      </fieldset>
+      <fieldset>
+        <legend>Voice</legend>
+        <label class="check"><input type="checkbox" id="speak"> Speak answers aloud</label>
+<p class="muted small">PC access is controlled from Home. Grant once per session; the stop shortcut revokes access.</p>
+        <p class="muted small" id="drivingPolicy">Loading desktop control policy…</p>
+        <label class="check"><input type="checkbox" id="fastTalk"> Stream ordinary spoken answers (Claude only)</label>
+        <label>Claude model for answers written on screen<input id="talkModel" type="text" spellcheck="false"></label>
+        <label>Claude model for quick spoken answers (blank = same as above)<input id="quickModel" type="text" spellcheck="false"></label>
+        <label class="check"><input type="checkbox" id="showBuddy"> Show the cursor companion</label>
+        <label>Hold this key to talk (Rey also sees your screen)
+          <select id="talkKey">
+            <option value="rctrl">Right Ctrl</option>
+            <option value="rshift">Right Shift</option>
+            <option value="ralt">Right Alt</option>
+            <option value="f8">F8</option>
+            <option value="f9">F9</option>
+            <option value="f10">F10</option>
+            <option value="insert">Insert</option>
+            <option value="pause">Pause</option>
+          </select>
+        </label>
+        <label class="check"><input type="checkbox" id="buttonSeesScreen"> The island mic button also shows Rey my screen</label>
+        <label>Listening engine
+          <select id="listenEngine">
+            <option value="auto">Fastest available (Windows online, else Whisper)</option>
+            <option value="online">Windows online only</option>
+            <option value="whisper">Whisper on this PC only (private, slower)</option>
+          </select>
+        </label>
+        <label>Rey's voice
+          <select id="voiceChoice"></select>
+        </label>
+        <label>Speed <input id="rate" type="range" min="-5" max="6" step="1"></label>
+        <label>I speak
+          <select id="language">
+            <option value="auto">Detect automatically</option>
+            <option value="en">English</option>
+            <option value="bn">Bengali (বাংলা)</option>
+            <option value="hi">Hindi</option>
+          </select>
+        </label>
+        <label>Offline Whisper model (used when Windows online is off)
+          <select id="whisperModel">
+            <option value="base.en">English only: fast, improved English recognition (60 MB)</option>
+            <option value="base">Fast, about 1–3 s (recommended on this PC)</option>
+            <option value="small">Balanced (190 MB download, slower)</option>
+            <option value="turbo">Most accurate, but 20–40 s per question on this laptop</option>
+          </select>
+        </label>
+        <div class="row"><button id="previewVoice">Preview voice</button><span class="spacer"></span><small id="engineLine" class="muted"></small></div>
+        <div class="progress" id="settingsProgress" hidden><div class="bar"><span id="settingsBar"></span></div><small id="settingsLabel"></small></div>
+      </fieldset>
+      <fieldset>
+        <legend>Shortcut</legend>
+        <label>Talk shortcut (blank = automatic). Example: Ctrl+Alt+R<input id="voiceHotkey" type="text" spellcheck="false" placeholder="Ctrl+Alt+R"></label>
+        <small class="muted" id="hotkeyLine"></small>
+      </fieldset>
+      <fieldset>
+        <legend>Privacy</legend>
+        <label class="check"><input type="checkbox" id="saveHistory"> Keep text history on this PC</label>
+        <label class="check"><input type="checkbox" id="useSessionContext"> Include earlier questions from this session in replies</label>
+        <label class="check"><input type="checkbox" id="persistSession"> Save conversations on this PC</label>
+        <p class="muted small">New sessions save the previous conversation for later loading. Summaries and full text stay in local JSON files; screenshots and audio are excluded. Turning saving off removes the active saved file and stops new saves; previously saved sessions remain until deleted in Sessions or Clear History.</p>
+        <p class="muted small">Screen context is shared with the selected provider only for your requests. Provider inference uses the internet. Whisper/Piper are local; Windows online dictation uses Microsoft's service when enabled. Saved history is separate from this session's context. Drawing and rotating in the Studio are local until you select Ask AI.</p>
+        <button id="openData">Open Rey's data folder</button>
+      </fieldset>
+      <fieldset><legend>Effective settings and safety</legend>
+        <p class="muted small">Current values, defaults, preference sources and fixed limits. No credential values are included.</p>
+        <details><summary>Inspect configuration</summary><pre id="effectiveConfig"></pre></details>
+        <button id="copyConfig">Copy configuration</button>
+      </fieldset>
+      <small id="settingsSaved" class="muted"></small>
+    </section>
+  </div>
+  <script src="../common/math-tex.js"></script>
+  <script src="../common/drawing.js"></script>
+  <script src="card-math.js"></script>
+  <script src="card.js"></script>
+</body>
+</html>

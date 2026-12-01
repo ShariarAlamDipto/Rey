@@ -1,0 +1,17 @@
+node_modules/
+out/
+*.log
+
+# Local run data: conversations, screenshots, runtime databases (private)
+artifacts/
+*.db
+*.db-wal
+*.db-shm
+*.journal
+
+# Boska (Fontshare ITF FFL) may not be redistributed publicly; install it locally
+src/renderer/assets/fonts/Boska-Variable.woff2
+
+# Documents Rey exports while helping (may hold personal content)
+*.pdf
+examples/

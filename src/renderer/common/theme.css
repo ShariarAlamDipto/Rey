@@ -1,0 +1,27 @@
+@import url("fonts.css");
+/* Rey's palette, shared by every window: a warm neutral ramp (a desk lamp left on at night) and
+   one ember accent, used rarely. Content (diagrams, Rey's marks) keeps its own colours. */
+:root {
+  --rey-deep: #12110f;
+  --rey-page: #161513;
+  --rey-card: #1c1a18;
+  --rey-raised: #262421;
+  --rey-raised-2: #302d29;
+  --rey-text: #efe9de;
+  --rey-text-2: #aaa398;
+  --rey-muted: #8a847a;
+  --rey-hairline: rgba(239, 233, 222, 0.08);
+  --rey-hairline-2: rgba(239, 233, 222, 0.16);
+  --rey-ember: #f08a3c;
+  --rey-on-ember: #1f1408;
+  --rey-positive: #4cc38a;
+  --rey-negative: #e5484d;
+  --rey-caution: #e3a03a;
+  --rey-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  accent-color: var(--rey-ember); /* checkboxes, sliders */
+}
+
+/* Hicon line icons (THIRD_PARTY_NOTICES.md), inlined: one size, one stroke, the text's colour. */
+.ic { width: 16px; height: 16px; flex: none; fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; }
+/* :not([hidden]) so this display never overrides the hidden attribute. */
+button:has(> .ic):not([hidden]) { display: inline-flex; align-items: center; justify-content: center; gap: 8px; }
